@@ -2,7 +2,7 @@ import {defineField, defineType} from 'sanity'
 
 export default defineType({
   name: 'post',
-  title: 'Публикации',
+  title: 'Публікації',
   type: 'document',
   fields: [
     defineField({
@@ -12,13 +12,20 @@ export default defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'previewImage',
+      title: 'Фото превью',
+      type: 'image',
+      options: {
+        hotspot: true,
+      },
+    }),
+    defineField({
       name: 'mainImage',
       title: 'Головне фото (десктоп)',
       type: 'image',
       options: {
         hotspot: true,
       },
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'mainImageMobile',
@@ -27,14 +34,13 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'slug',
       title: 'Slug',
       type: 'slug',
       options: {
-        source: (doc) => doc.title?.ru,
+        source: (doc) => doc.title?.uk,
         maxLength: 96,
       },
     }),
@@ -67,7 +73,7 @@ export default defineType({
   preview: {
     select: {
       title: 'title.uk',
-      media: 'mainImage',
+      media: 'previewImage',
     },
   },
 })

@@ -6,6 +6,7 @@ import course from './course'
 import courseType from './courseType'
 import gallery from './gallery'
 import accordionItem from './accordionItem'
+import announcement from './announcement'
 
 export const schemaTypes = [
   post,
@@ -16,4 +17,5 @@ export const schemaTypes = [
   courseType,
   gallery,
   accordionItem,
+  announcement,
 ]

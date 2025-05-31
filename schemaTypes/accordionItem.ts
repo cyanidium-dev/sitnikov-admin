@@ -15,7 +15,7 @@ export default defineType({
       name: 'tags',
       title: 'Теги',
       type: 'array',
-      of: [{type: 'string'}],
+      of: [{type: 'localizedString'}],
       validation: (rule) => rule.required().min(1),
     }),
     defineField({
