@@ -1,5 +1,5 @@
 import {defineField, defineType} from 'sanity'
-import type { Rule } from 'sanity'
+import type {Rule} from 'sanity'
 
 export default defineType({
   name: 'course',
@@ -35,7 +35,6 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (rule: Rule) => rule.required(),
     }),
     defineField({
       name: 'mainImageMobile',
@@ -44,7 +43,6 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (rule: Rule) => rule.required(),
     }),
     defineField({
       name: 'previewImage',
@@ -53,7 +51,6 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (rule: Rule) => rule.required(),
     }),
     defineField({
       name: 'description',
