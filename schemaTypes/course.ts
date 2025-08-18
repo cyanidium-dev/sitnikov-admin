@@ -35,7 +35,6 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      validation: (rule: Rule) => rule.required(),
     }),
     defineField({
       name: 'mainImageMobile',
