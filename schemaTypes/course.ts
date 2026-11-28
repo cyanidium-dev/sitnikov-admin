@@ -124,6 +124,7 @@ export default defineType({
         defineArrayMember({type: 'courseHeroBlock'}),
         defineArrayMember({type: 'courseResultsBlock'}),
         defineArrayMember({type: 'courseAudienceBlock'}),
+        defineArrayMember({type: 'coursePainsBlock'}),
         defineArrayMember({type: 'courseWhyBlock'}),
         defineArrayMember({type: 'courseTrainerBlock'}),
         defineArrayMember({type: 'courseProgramBlock'}),

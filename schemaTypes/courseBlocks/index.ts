@@ -100,6 +100,35 @@ export const courseAudienceBlock = defineType({
   preview: ukTitle('title.uk', '3. Для кого курс'),
 })
 
+export const coursePainsBlock = defineType({
+  name: 'coursePainsBlock',
+  title: '3а. Болі та страхи аудиторії',
+  type: 'object',
+  fields: [
+    title('Що болить і чого бояться юристи'),
+    defineField({name: 'lead', title: 'Вступ', type: 'localizedText'}),
+    defineField({
+      name: 'items',
+      title: 'Болі / страхи',
+      description: '3–6 пунктів: що болить у ЦА і що саме дає курс',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'pain',
+          fields: [
+            defineField({name: 'pain', title: 'Біль / страх', type: 'localizedText', validation: (r) => r.required()}),
+            defineField({name: 'solution', title: 'Що дає курс', type: 'localizedText'}),
+          ],
+          preview: {select: {title: 'pain.uk', subtitle: 'solution.uk'}},
+        }),
+      ],
+      validation: (r) => r.max(9),
+    }),
+  ],
+  preview: ukTitle('title.uk', '3а. Болі та страхи'),
+})
+
 export const courseWhyBlock = defineType({
   name: 'courseWhyBlock',
   title: '+ Особливість курсу / чому обрати нас',
@@ -480,6 +509,7 @@ export const COURSE_BLOCKS = [
   courseHeroBlock,
   courseResultsBlock,
   courseAudienceBlock,
+  coursePainsBlock,
   courseWhyBlock,
   courseTrainerBlock,
   courseProgramBlock,
